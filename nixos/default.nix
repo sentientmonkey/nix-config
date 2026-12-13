@@ -8,6 +8,7 @@
     ./hardware-configuration.nix
     ./monitoring
     ./media-server
+    ./overlays.nix
   ];
 
   # Bootloader.
@@ -103,7 +104,7 @@
       gzdoom
       handbrake
       # jellyfin-media-player
-      makemkv
+      # makemkv
       reaper
       # removing due to qtwebengine having CVEs
       signal-desktop

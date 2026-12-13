@@ -2,7 +2,8 @@
   description = "My nix configuration flake";
 
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
+    determinate.url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
+    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/*";
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -16,6 +17,7 @@
   outputs =
     inputs@{
       nixpkgs,
+      determinate,
       home-manager,
       nix-darwin,
       ...
@@ -50,6 +52,7 @@
         system = "x86_64-linux";
         modules = [
           ./nixos
+          determinate.nixosModules.default
           home-manager.nixosModules.home-manager
           { home-manager.users.scott = import ./home/linux; }
           { home-manager.users.scott = import ./home; }

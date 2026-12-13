@@ -5,10 +5,6 @@
   ...
 }:
 with pkgs;
-let
-  git-co-author = callPackage ./pkgs/git-co-author { };
-  docpars = callPackage ./pkgs/docpars { };
-in
 {
   home.packages = with pkgs; [
     alacritty
@@ -22,7 +18,6 @@ in
     dig
     docker
     docker-compose
-    docpars
     dotacat
     emacs
     fd
@@ -32,7 +27,6 @@ in
     gcc
     gh
     git
-    git-co-author
     gnumake
     go
     google-cloud-sdk
